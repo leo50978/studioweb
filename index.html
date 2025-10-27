@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vitch studio- Sites Préconçus Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* Styles personnalisés pour l'effet premium */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Animation de fond gradient animé */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .futuristic-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* Styles pour les sections cachées avant animation */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        /* Effet de brillance sur les cartes */
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-effect:hover {
+            box-shadow: 0 0 40px rgba(37, 99, 235, 0.4);
+            transform: translateY(-5px);
+        }
+        
+        /* Carousel styles */
+        .carousel-container {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        /* Badge de catégorie */
+        .category-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        
+        /* Overlay pour les cartes */
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(15, 23, 42, 0.9) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .template-card:hover .card-overlay {
+            opacity: 1;
+        }
+        
+        /* Animation de pulse pour les prix */
+        @keyframes pricePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .price-tag {
+            animation: pricePulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-900/80 backdrop-blur-md py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-2xl font-bold">
+                <span class="text-blue-500">Vitch</span><span class="text-white">Studio</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#accueil" class="hover:text-blue-400 transition-colors">Accueil</a>
+                <a href="#catalogue" class="hover:text-blue-400 transition-colors">Catalogue</a>
+                <a href="#categories" class="hover:text-blue-400 transition-colors">Catégories</a>
+                <a href="#avantages" class="hover:text-blue-400 transition-colors">Avantages</a>
+                <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-all">
+                    <i class="fas fa-shopping-cart mr-2"></i>Panier
+                </button>
+                <button class="md:hidden text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Hero avec Carousel -->
+    <section id="accueil" class="min-h-screen flex items-center justify-center futuristic-bg section-hidden">
+        <div class="carousel-container w-full h-full absolute inset-0">
+            <div class="carousel-track h-full">
+                <!-- Slide 1 -->
+                <div class="carousel-slide">
+                    <div class="w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 flex items-center justify-center">
+                        <div class="text-center">
+                            <h1 class="hero-title text-4xl md:text-6xl font-bold mb-6">
+                                <span class="block">Templates Web</span>
+                                <span class="text-blue-400">Premium</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto mb-8">
+                                Des sites préconçus professionnels, prêts à l'emploi pour votre entreprise
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="carousel-slide">
+                    <div class="w-full h-full bg-gradient-to-r from-purple-600/20 to-pink-600/20 flex items-center justify-center">
+                        <div class="text-center">
+                            <h1 class="hero-title text-4xl md:text-6xl font-bold mb-6">
+                                <span class="block">Designs</span>
+                                <span class="text-purple-400">Exclusifs</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto mb-8">
+                                Chaque template est unique et conçu avec les dernières tendances UI/UX
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="carousel-slide">
+                    <div class="w-full h-full bg-gradient-to-r from-cyan-600/20 to-teal-600/20 flex items-center justify-center">
+                        <div class="text-center">
+                            <h1 class="hero-title text-4xl md:text-6xl font-bold mb-6">
+                                <span class="block">Prêt en</span>
+                                <span class="text-cyan-400">24h</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto mb-8">
+                                Lancez votre site rapidement avec nos templates entièrement personnalisables
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contrôles du carousel -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex space-x-4">
+            <button class="carousel-prev w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity"></button>
+            <button class="carousel-indicator w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity"></button>
+            <button class="carousel-indicator w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity"></button>
+            <button class="carousel-next w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity"></button>
+        </div>
+        
+        <!-- CTA Principal -->
+        <div class="absolute bottom-20 left-1/2 transform -translate-x-1/2 text-center">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-medium transition-all transform hover:scale-105 glow-effect text-lg">
+                Voir le Catalogue <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section Catalogue -->
+    <section id="catalogue" class="py-20 bg-slate-800 section-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Notre Catalogue Premium</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    Découvrez notre collection exclusive de templates web professionnels, 
+                    soigneusement conçus pour impressionner vos clients.
+                </p>
+            </div>
+            
+            <!-- Filtres de catégorie -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="category-filter px-6 py-2 bg-blue-600 text-white rounded-full glow-effect" data-category="all">
+                    Tous
+                </button>
+                <button class="category-filter px-6 py-2 bg-slate-700 text-slate-300 rounded-full hover:bg-slate-600 transition-colors" data-category="ecommerce">
+                    E-commerce
+                </button>
+                <button class="category-filter px-6 py-2 bg-slate-700 text-slate-300 rounded-full hover:bg-slate-600 transition-colors" data-category="portfolio">
+                    Portfolio
+                </button>
+                <button class="category-filter px-6 py-2 bg-slate-700 text-slate-300 rounded-full hover:bg-slate-600 transition-colors" data-category="corporate">
+                    Corporate
+                </button>
+                <button class="category-filter px-6 py-2 bg-slate-700 text-slate-300 rounded-full hover:bg-slate-600 transition-colors" data-category="blog">
+                    Blog
+                </button>
+            </div>
+            
+            <!-- Grille des templates -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="templates-grid">
+                <!-- Template 1 - E-commerce -->
+                <div class="template-card bg-slate-700/30 rounded-xl overflow-hidden glow-effect" data-category="ecommerce">
+                    <div class="relative h-64 bg-gradient-to-br from-blue-500/20 to-purple-500/20">
+                        <div class="category-badge bg-blue-500 text-white px-3 py-1 rounded-full text-sm">
+                            E-commerce
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-shopping-bag text-6xl text-blue-400"></i>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="w-full">
+                                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg transition-all mb-2">
+                                    Acheter Maintenant
+                                </button>
+                                <button class="w-full border border-blue-400 text-blue-400 hover:bg-blue-400/10 py-3 rounded-lg transition-all">
+                                    Voir Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Nexus Shop</h3>
+                            <div class="price-tag bg-green-500/20 text-green-400 px-3 py-1 rounded-lg font-bold">
+                                249€
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4">
+                            Template e-commerce moderne avec panier, paiement et gestion des stocks
+                        </p>
+                        <div class="flex items-center justify-between text-slate-500 text-sm">
+                            <span><i class="fas fa-layer-group mr-1"></i> 15 pages</span>
+                            <span><i class="fas fa-mobile-alt mr-1"></i> Responsive</span>
+                            <span><i class="fas fa-star text-yellow-400 mr-1"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Template 2 - Portfolio -->
+                <div class="template-card bg-slate-700/30 rounded-xl overflow-hidden glow-effect" data-category="portfolio">
+                    <div class="relative h-64 bg-gradient-to-br from-purple-500/20 to-pink-500/20">
+                        <div class="category-badge bg-purple-500 text-white px-3 py-1 rounded-full text-sm">
+                            Portfolio
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-palette text-6xl text-purple-400"></i>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="w-full">
+                                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg transition-all mb-2">
+                                    Acheter Maintenant
+                                </button>
+                                <button class="w-full border border-blue-400 text-blue-400 hover:bg-blue-400/10 py-3 rounded-lg transition-all">
+                                    Voir Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Creative Portfolio</h3>
+                            <div class="price-tag bg-green-500/20 text-green-400 px-3 py-1 rounded-lg font-bold">
+                                189€
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4">
+                            Portfolio élégant pour créatifs avec galerie et animations scroll
+                        </p>
+                        <div class="flex items-center justify-between text-slate-500 text-sm">
+                            <span><i class="fas fa-layer-group mr-1"></i> 8 pages</span>
+                            <span><i class="fas fa-mobile-alt mr-1"></i> Responsive</span>
+                            <span><i class="fas fa-star text-yellow-400 mr-1"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Template 3 - Corporate -->
+                <div class="template-card bg-slate-700/30 rounded-xl overflow-hidden glow-effect" data-category="corporate">
+                    <div class="relative h-64 bg-gradient-to-br from-cyan-500/20 to-teal-500/20">
+                        <div class="category-badge bg-cyan-500 text-white px-3 py-1 rounded-full text-sm">
+                            Corporate
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-building text-6xl text-cyan-400"></i>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="w-full">
+                                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg transition-all mb-2">
+                                    Acheter Maintenant
+                                </button>
+                                <button class="w-full border border-blue-400 text-blue-400 hover:bg-blue-400/10 py-3 rounded-lg transition-all">
+                                    Voir Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Enterprise Pro</h3>
+                            <div class="price-tag bg-green-500/20 text-green-400 px-3 py-1 rounded-lg font-bold">
+                                299€
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4">
+                            Site corporate professionnel avec sections équipe, services et contact
+                        </p>
+                        <div class="flex items-center justify-between text-slate-500 text-sm">
+                            <span><i class="fas fa-layer-group mr-1"></i> 12 pages</span>
+                            <span><i class="fas fa-mobile-alt mr-1"></i> Responsive</span>
+                            <span><i class="fas fa-star text-yellow-400 mr-1"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Template 4 - Blog -->
+                <div class="template-card bg-slate-700/30 rounded-xl overflow-hidden glow-effect" data-category="blog">
+                    <div class="relative h-64 bg-gradient-to-br from-orange-500/20 to-red-500/20">
+                        <div class="category-badge bg-orange-500 text-white px-3 py-1 rounded-full text-sm">
+                            Blog
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-blog text-6xl text-orange-400"></i>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="w-full">
+                                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg transition-all mb-2">
+                                    Acheter Maintenant
+                                </button>
+                                <button class="w-full border border-blue-400 text-blue-400 hover:bg-blue-400/10 py-3 rounded-lg transition-all">
+                                    Voir Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Modern Blog</h3>
+                            <div class="price-tag bg-green-500/20 text-green-400 px-3 py-1 rounded-lg font-bold">
+                                159€
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4">
+                            Plateforme de blog moderne avec système de commentaires et partage
+                        </p>
+                        <div class="flex items-center justify-between text-slate-500 text-sm">
+                            <span><i class="fas fa-layer-group mr-1"></i> 10 pages</span>
+                            <span><i class="fas fa-mobile-alt mr-1"></i> Responsive</span>
+                            <span><i class="fas fa-star text-yellow-400 mr-1"></i> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Template 5 - E-commerce -->
+                <div class="template-card bg-slate-700/30 rounded-xl overflow-hidden glow-effect" data-category="ecommerce">
+                    <div class="relative h-64 bg-gradient-to-br from-green-500/20 to-emerald-500/20">
+                        <div class="category-badge bg-green-500 text-white px-3 py-1 rounded-full text-sm">
+                            E-commerce
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-store text-6xl text-green-400"></i>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="w-full">
+                                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg transition-all mb-2">
+                                    Acheter Maintenant
+                                </button>
+                                <button class="w-full border border-blue-400 text-blue-400 hover:bg-blue-400/10 py-3 rounded-lg transition-all">
+                                    Voir Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Minimal Shop</h3>
+                            <div class="price-tag bg-green-500/20 text-green-400 px-3 py-1 rounded-lg font-bold">
+                                219€
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4">
+                            Boutique en ligne épurée avec design minimaliste et expérience utilisateur optimisée
+                        </p>
+                        <div class="flex items-center justify-between text-slate-500 text-sm">
+                            <span><i class="fas fa-layer-group mr-1"></i> 14 pages</span>
+                            <span><i class="fas fa-mobile-alt mr-1"></i> Responsive</span>
+                            <span><i class="fas fa-star text-yellow-400 mr-1"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Template 6 - Portfolio -->
+                <div class="template-card bg-slate-700/30 rounded-xl overflow-hidden glow-effect" data-category="portfolio">
+                    <div class="relative h-64 bg-gradient-to-br from-pink-500/20 to-rose-500/20">
+                        <div class="category-badge bg-pink-500 text-white px-3 py-1 rounded-full text-sm">
+                            Portfolio
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-camera text-6xl text-pink-400"></i>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="w-full">
+                                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg transition-all mb-2">
+                                    Acheter Maintenant
+                                </button>
+                                <button class="w-full border border-blue-400 text-blue-400 hover:bg-blue-400/10 py-3 rounded-lg transition-all">
+                                    Voir Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Photographer Pro</h3>
+                            <div class="price-tag bg-green-500/20 text-green-400 px-3 py-1 rounded-lg font-bold">
+                                199€
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4">
+                            Portfolio photographe avec galerie fullscreen et lightbox avancée
+                        </p>
+                        <div class="flex items-center justify-between text-slate-500 text-sm">
+                            <span><i class="fas fa-layer-group mr-1"></i> 7 pages</span>
+                            <span><i class="fas fa-mobile-alt mr-1"></i> Responsive</span>
+                            <span><i class="fas fa-star text-yellow-400 mr-1"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bouton Voir Plus -->
+            <div class="text-center mt-12">
+                <button class="border border-blue-500 text-blue-400 hover:bg-blue-500/10 px-8 py-3 rounded-lg font-medium transition-all">
+                    Charger Plus de Templates
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avantages -->
+    <section id="avantages" class="py-20 bg-slate-900 section-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Pourquoi Choisir Nos Templates ?</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">
+                    Des avantages exclusifs qui font la différence pour votre business en ligne
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-bolt text-blue-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Livraison Instantanée</h3>
+                    <p class="text-slate-400">
+                        Recevez vos templates immédiatement après paiement, prêts à être personnalisés
+                    </p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-mobile-alt text-green-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">100% Responsive</h3>
+                    <p class="text-slate-400">
+                        Compatibles avec tous les appareils : desktop, tablette et mobile
+                    </p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-headset text-purple-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Support Premium</h3>
+                    <p class="text-slate-400">
+                        Assistance technique dédiée pour vous aider dans votre projet
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <span class="text-blue-500">Vitch</span><span class="text-white">Studio</span>
+                    </div>
+                    <p class="text-slate-400">
+                        Votre source de templates web premium pour des sites qui impressionnent.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Catégories</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">E-commerce</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Portfolio</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Corporate</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Centre d'aide</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Légal</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Mentions légales</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">CGV</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Politique de confidentialité</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition-colors">Licences</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-500">
+                <p>&copy; 2025 Vitch Studio Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialisation des animations au scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carousel Hero
+            const track = document.querySelector('.carousel-track');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const nextButton = document.querySelector('.carousel-next');
+            const prevButton = document.querySelector('.carousel-prev');
+            
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            
+            // Fonction pour mettre à jour le carousel
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Mettre à jour les indicateurs
+                indicators.forEach((indicator, index) => {
+                    indicator.style.opacity = index === currentSlide ? '1' : '0.5';
+                });
+            }
+            
+            // Événements pour les boutons next/prev
+            nextButton.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % slideCount;
+                updateCarousel();
+            });
+            
+            prevButton.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+                updateCarousel();
+            });
+            
+            // Auto-play du carousel
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % slideCount;
+                updateCarousel();
+            }, 5000);
+            
+            // Filtrage des templates par catégorie
+            const filterButtons = document.querySelectorAll('.category-filter');
+            const templateCards = document.querySelectorAll('.template-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const category = button.dataset.category;
+                    
+                    // Mettre à jour les boutons actifs
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-blue-600', 'glow-effect');
+                        btn.classList.add('bg-slate-700');
+                    });
+                    button.classList.add('bg-blue-600', 'glow-effect');
+                    button.classList.remove('bg-slate-700');
+                    
+                    // Filtrer les cartes
+                    templateCards.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                scale: [0.8, 1],
+                                duration: 600,
+                                easing: 'easeOutBack'
+                            });
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Animation des sections au scroll
+            const sections = document.querySelectorAll('.section-hidden');
+            
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutCubic'
+                        });
+                        
+                        // Animations spécifiques pour chaque section
+                        if (entry.target.id === 'catalogue') {
+                            const templateCards = entry.target.querySelectorAll('.template-card');
+                            anime({
+                                targets: templateCards,
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                scale: [0.9, 1],
+                                duration: 600,
+                                delay: anime.stagger(100),
+                                easing: 'easeOutBack'
+                            });
+                        }
+                        
+                        if (entry.target.id === 'avantages') {
+                            const advantageItems = entry.target.querySelectorAll('.text-center');
+                            anime({
+                                targets: advantageItems,
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                duration: 600,
+                                delay: anime.stagger(200),
+                                easing: 'easeOutCubic'
+                            });
+                        }
+                        
+                        sectionObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+            
+            // Animation initiale du hero
+            const heroSection = document.querySelector('#accueil');
+            anime({
+                targets: heroSection,
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeInOutQuad'
+            });
+            
+            // Navigation smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Simulation d'ajout au panier
+            document.querySelectorAll('.template-card button').forEach(button => {
+                if (button.textContent.includes('Acheter')) {
+                    button.addEventListener('click', function() {
+                        const templateName = this.closest('.template-card').querySelector('h3').textContent;
+                        anime({
+                            targets: this,
+                            scale: [1, 1.1, 1],
+                            duration: 300,
+                            easing: 'easeInOutQuad'
+                        });
+                        
+                        // Ici vous pourriez ajouter la logique d'ajout au panier
+                        console.log(`Template ajouté au panier: ${templateName}`);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
